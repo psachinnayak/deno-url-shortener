@@ -1,43 +1,41 @@
+export async function readBody(req: Request) {
+    const contentType = req.headers.get("content-type")?.toLowerCase();
 
-import { ServerRequest } from "https://deno.land/std@0.54.0/http/server.ts";
+    try {
+        if (contentType?.includes("application/json")) {
+            const body = await req.text();
+            console.log(`The body is ${body}`);
 
-export async function readBody(req: ServerRequest) {
-    let body = "";
-    const lengthOfBody = 10;
-    let data = new Uint8Array(100);
-    let tmp = await req.body.read(data);
-    console.log(`tmp is ${tmp}`);
-    while (tmp) {
-
-
-        let contentStr = new TextDecoder().decode(data.slice(0, tmp));
-        body += contentStr;
-        console.log(`New tmp is ${data}`)
-
-        tmp = await req.body.read(data);
-    }
-    console.log(`The body is ${body}`);
-    let contentType = req.headers.get("content-type");
-    if (contentType) {
-        contentType = contentType.toLowerCase();
-    }
-    let parsedBody = null;
-    switch (contentType) {
-        case "application/json":
-            if (body && body.length > 0) {
-                body = body.trim();
-                if (body.startsWith("{")) {
-                    console.debug(`About to parse body ${body}`)
-                    parsedBody = JSON.parse(body);
-                }
+            if (body && body.trim().startsWith("{")) {
+                console.debug(`About to parse body ${body}`);
+                return JSON.parse(body);
             }
-            break;
-        // default: break;
+        }
+    } catch (error) {
+        console.error("Error parsing request body:", error);
     }
 
-    return parsedBody;
+    return null;
 }
 
-export function notFound(req: ServerRequest) {
-    req.respond({ status: 404, body: "Not Found" });
+export function notFound(): Response {
+    return new Response("Not Found", { status: 404 });
+}
+
+export function jsonResponse(data: unknown, status = 200): Response {
+    return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+            "content-type": "application/json",
+        },
+    });
+}
+
+export function redirect(url: string, status = 302): Response {
+    return new Response(null, {
+        status,
+        headers: {
+            "Location": url,
+        },
+    });
 }

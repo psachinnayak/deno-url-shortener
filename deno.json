@@ -1,0 +1,26 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-net --allow-env src/app.ts",
+    "start": "deno run --allow-net --allow-env src/app.ts"
+  },
+  "imports": {
+    "@db/redis": "jsr:@db/redis@^0.32.0",
+    "short-unique-id": "npm:short-unique-id@^5.2.0"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "allowJs": true
+  },
+  "fmt": {
+    "useTabs": false,
+    "lineWidth": 120,
+    "indentWidth": 4,
+    "semiColons": true,
+    "singleQuote": false
+  },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  }
+}

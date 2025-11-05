@@ -1,35 +1,93 @@
-# deno-url-shortner
-This project is a personal project being written to explore Deno.land
+# Deno URL Shortener
 
-## Prerequisite:
-- Deno should be installed and available in $PATH (should be executable in Shell)
-- Redis should be up and running on 127.0.0.1, port 6379. In case the server details are different edit the file in src/redis_db_access.ts
+A URL shortener service built with Deno 2.x and Redis.
 
+## Prerequisites
 
-## How to Test it out:
-To execute this application execute the below commands in a new Shell (bash is one such shell):
+- **Deno 2.x** - Install from [deno.land](https://deno.land/)
+- **Redis** - Running on 127.0.0.1:6379 (configurable via environment variables)
+
+## Running Locally
+
+### Using Deno directly
+
 ```bash
-cd src
-deno run --allow-net app.ts
+# Run with default settings
+deno task start
+
+# Or run with explicit permissions
+deno run --allow-net --allow-env src/app.ts
 ```
 
-It attempts to utilize redis as the backend, and generate short URLs when /generate is called. Sample for the call to generate:
+### Using Docker
 
-```curl
-curl -X POST -H "Content-Type:application/json" -d '{"url":"https://blog.sachinnayak.info"}' http://localhost:8000/shorten
+```bash
+# Build the Docker image
+docker build -t url-shortener .
+
+# Run with Docker (requires Redis accessible from container)
+docker run -p 8000:8000 \
+  -e REDIS_HOST=host.docker.internal \
+  -e REDIS_PORT=6379 \
+  url-shortener
 ```
 
-This provides a JSON response. In this JSON response a property *shortUrl* contains the shortened URL.
+## Environment Variables
 
-## Inspiration:
-I recently was reading a blog post where the individual was writing a URL shortner in NodeJS. I was wanting to explore deno.land since some time, so decided to write a URL shortener in Deno.
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PORT` | `8000` | Server port |
+| `HOSTNAME` | `0.0.0.0` | Server hostname |
+| `REDIS_HOST` | `127.0.0.1` | Redis hostname |
+| `REDIS_PORT` | `6379` | Redis port |
+| `BASE_URL` | `http://localhost:8000` | Base URL for shortened links |
 
-## TBD:
-- Had a failure with using localhost in redis hostname. Need to debug if this is a problem with my system or generic to deno / connect
-- Cleaned up redis_db_access to use interface, so a different backend can be used. Rest of the classes have all methods / functions exposed at the top level.
+## API Usage
 
-## Disclaimer:
-This is a simple and very insecure URL Shortener written in Deno.
+### Shorten a URL
 
-Do *NOT* expect this application to be supported. This to never planned to be PRODUCTION ready. You should *NO*T run this in production. 
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://blog.sachinnayak.info"}' \
+  http://localhost:8000/shorten
+```
+
+**Response:**
+```json
+{
+  "shortUrl": "http://localhost:8000/abc123"
+}
+```
+
+### Access a shortened URL
+
+Simply visit the shortened URL in your browser or:
+
+```bash
+curl http://localhost:8000/abc123
+```
+
+This will redirect to the original URL after a 10-second delay.
+
+## Architecture
+
+- **Modern Deno 2.x APIs** - Uses `Deno.serve()` with native Request/Response objects
+- **Redis Backend** - Stores URL mappings using the `@db/redis` client
+- **TypeScript** - Fully typed codebase
+
+## Upgrade Notes
+
+This project has been upgraded from Deno std@0.54.0 to Deno 2.5:
+- Migrated from deprecated HTTP server API to modern `Deno.serve()`
+- Updated Redis client from `denopkg.com/keroxp/deno-redis` to `@db/redis`
+- Replaced async iterator pattern with handler function pattern
+- Added environment variable configuration
+- Added Docker support
+
+## Disclaimer
+
+This is a simple and **insecure** URL shortener built for learning purposes.
+
+**DO NOT** use this in production without significant security improvements. 
 

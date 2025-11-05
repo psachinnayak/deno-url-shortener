@@ -1,13 +1,14 @@
 import { startServer } from "./server.ts";
-import { handleConnections } from "./server_impl.ts";
+import { createRequestHandler } from "./server_impl.ts";
 import { RedisDbAccess } from "./redis_db_access.ts";
 
-
-
-let db = new RedisDbAccess();
-let success = db.initialize();
+const db = new RedisDbAccess();
+const success = await db.initialize();
 
 if (success) {
-    const s = startServer();
-    handleConnections(s, db);
+    const handler = createRequestHandler(db);
+    startServer(handler);
+} else {
+    console.error("Failed to initialize database connection. Exiting...");
+    Deno.exit(1);
 }

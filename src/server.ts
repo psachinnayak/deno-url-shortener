@@ -1,11 +1,16 @@
-import { serve } from "https://deno.land/std@0.54.0/http/server.ts";
+const PORT = parseInt(Deno.env.get("PORT") || "8000");
+const HOSTNAME = Deno.env.get("HOSTNAME") || "0.0.0.0";
 
-const PortNumber = 8000;
+export function startServer(handler: (req: Request) => Promise<Response>): Deno.HttpServer {
+    console.log(`Starting server on ${HOSTNAME}:${PORT}`);
 
+    const server = Deno.serve({
+        port: PORT,
+        hostname: HOSTNAME,
+        onListen: ({ hostname, port }) => {
+            console.log(`Server running on http://${hostname}:${port}/`);
+        },
+    }, handler);
 
-export function startServer(){
-    const s = serve({ port: PortNumber });
-    console.log(`Started server on ${PortNumber}`)
-
-    return s;
+    return server;
 }
