@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    image: denoland/deno:2.1.4
+    volumes:
+      - ..:/workspace:cached
+    command: sleep infinity
+    working_dir: /workspace
+    environment:
+      - PORT=8000
+      - HOSTNAME=0.0.0.0
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - BASE_URL=http://localhost:8000
+    depends_on:
+      - redis
+    networks:
+      - devnet
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - devnet
+    command: redis-server --appendonly yes
+
+volumes:
+  redis-data:
+
+networks:
+  devnet:

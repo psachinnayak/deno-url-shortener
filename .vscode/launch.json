@@ -1,0 +1,34 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Deno: Run",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "runtimeExecutable": "deno",
+            "runtimeArgs": [
+                "run",
+                "--allow-net",
+                "--allow-env",
+                "--inspect-wait",
+                "${workspaceFolder}/src/app.ts"
+            ],
+            "attachSimplePort": 9229
+        },
+        {
+            "name": "Deno: Debug Current File",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "runtimeExecutable": "deno",
+            "runtimeArgs": [
+                "run",
+                "--allow-all",
+                "--inspect-wait",
+                "${file}"
+            ],
+            "attachSimplePort": 9229
+        }
+    ]
+}

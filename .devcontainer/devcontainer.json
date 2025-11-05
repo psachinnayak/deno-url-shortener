@@ -1,0 +1,69 @@
+{
+    "name": "Deno URL Shortener",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "app",
+    "workspaceFolder": "/workspace",
+
+    // Configure VS Code settings
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "denoland.vscode-deno",
+                "formulahendry.code-runner",
+                "ms-azuretools.vscode-docker",
+                "github.copilot"
+            ],
+            "settings": {
+                "deno.enable": true,
+                "deno.lint": true,
+                "deno.unstable": false,
+                "deno.config": "./deno.json",
+                "editor.formatOnSave": true,
+                "editor.defaultFormatter": "denoland.vscode-deno",
+                "[typescript]": {
+                    "editor.defaultFormatter": "denoland.vscode-deno"
+                },
+                "[typescriptreact]": {
+                    "editor.defaultFormatter": "denoland.vscode-deno"
+                },
+                "files.eol": "\n",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+
+    // Forwarded ports
+    "forwardPorts": [8000, 6379],
+    "portsAttributes": {
+        "8000": {
+            "label": "Application",
+            "onAutoForward": "notify"
+        },
+        "6379": {
+            "label": "Redis",
+            "onAutoForward": "silent"
+        }
+    },
+
+    // Use 'postCreateCommand' to run commands after the container is created
+    "postCreateCommand": "deno install --entrypoint src/app.ts",
+
+    // Comment out to connect as root instead
+    "remoteUser": "vscode",
+
+    // Features to add to the dev container
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": true,
+            "installOhMyZsh": true,
+            "upgradePackages": true,
+            "username": "vscode",
+            "userUid": "1000",
+            "userGid": "1000"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "latest",
+            "ppa": false
+        }
+    }
+}

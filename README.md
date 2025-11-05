@@ -9,6 +9,22 @@ A URL shortener service built with Deno 2.x and Redis.
 
 ## Running Locally
 
+### Using VS Code Devcontainer (Recommended for Development)
+
+The easiest way to get started! This project includes a complete VS Code devcontainer with Deno and Redis pre-configured.
+
+**Prerequisites:**
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+- [VS Code](https://code.visualstudio.com/) with [Remote - Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension
+
+**Steps:**
+1. Open this project in VS Code
+2. Press `F1` and select **"Remote-Containers: Reopen in Container"**
+3. Wait for the container to build (first time only)
+4. Run `deno task start` in the integrated terminal
+
+That's it! Redis and all dependencies are automatically configured. See [.devcontainer/README.md](.devcontainer/README.md) for more details.
+
 ### Using Deno directly
 
 ```bash
@@ -75,6 +91,8 @@ This will redirect to the original URL after a 10-second delay.
 - **Modern Deno 2.x APIs** - Uses `Deno.serve()` with native Request/Response objects
 - **Redis Backend** - Stores URL mappings using the `@db/redis` client
 - **TypeScript** - Fully typed codebase
+- **VS Code Devcontainer** - Complete development environment with debugging support
+- **Docker Support** - Production-ready containerization
 
 ## Upgrade Notes
 
@@ -83,7 +101,8 @@ This project has been upgraded from Deno std@0.54.0 to Deno 2.5:
 - Updated Redis client from `denopkg.com/keroxp/deno-redis` to `@db/redis`
 - Replaced async iterator pattern with handler function pattern
 - Added environment variable configuration
-- Added Docker support
+- Added Docker support with production-ready Dockerfile
+- Added VS Code devcontainer for easy development setup
 
 ## Disclaimer
 

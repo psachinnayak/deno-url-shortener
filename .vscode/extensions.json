@@ -1,0 +1,9 @@
+{
+    "recommendations": [
+        "denoland.vscode-deno",
+        "ms-vscode-remote.remote-containers",
+        "ms-azuretools.vscode-docker",
+        "formulahendry.code-runner",
+        "github.copilot"
+    ]
+}
